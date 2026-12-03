@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Internship Requests</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .request {
+            background: #f0f4f8;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .approve {
+            background: #198754;
+        }
+
+        .reject {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Lecturer Review Queue</h2>
+
+    {% for item in requests %}
+        <div class="request">
+
+            <h3>{{ item.company_name }}</h3>
+
+            <p><strong>Student:</strong> {{ item.student.username }}</p>
+
+            <p><strong>Position:</strong> {{ item.internship_position }}</p>
+
+            <p><strong>Description:</strong> {{ item.description }}</p>
+
+            <p><strong>Status:</strong> {{ item.get_status_display }}</p>
+
+            {% if item.status == 'PENDING' %}
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="request_id"
+                           value="{{ item.id }}">
+
+                    <button class="approve" type="submit"
+                            name="action" value="APPROVED">
+                        Approve
+                    </button>
+
+                    <button class="reject" type="submit"
+                            name="action" value="REJECTED">
+                        Reject
+                    </button>
+                </form>
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+        <p>No internship requests have been submitted.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - Smart Internship</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 50px 20px;
+        }
+
+        .profile-box {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h2 {
+            color: #174a7e;
+            text-align: center;
+        }
+
+        .profile-info {
+            margin-top: 25px;
+        }
+
+        .profile-info p {
+            padding: 14px;
+            background: #f5f7fa;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .role {
+            color: #087b68;
+            font-weight: bold;
+        }
+
+        button {
+            background: #174a7e;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #0d3155;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-box">
+
+    <h2>My Profile</h2>
+
+    <div class="profile-info">
+
+        <p>
+            <b>Username:</b>
+            {{ user.username }}
+        </p>
+
+        <p>
+            <b>Email:</b>
+            {{ user.email }}
+        </p>
+
+        <p>
+            <b>Student ID:</b>
+            {{ user.student_id|default:"Not provided" }}
+        </p>
+
+        <p>
+            <b>Faculty:</b>
+            {{ user.faculty|default:"Not provided" }}
+        </p>
+
+        <p>
+            <b>Assigned Role:</b>
+            <span class="role">
+                {{ user.get_role_display }}
+            </span>
+        </p>
+
+    </div>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</div>
+
+</body>
+</html>

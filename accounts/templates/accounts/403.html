@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>403 - Access Denied</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #dc3545;
+            font-size: 60px;
+        }
+
+        a {
+            color: #174a7e;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>403</h1>
+
+    <h2>Access Denied</h2>
+
+    <p>You do not have permission to access this page.</p>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

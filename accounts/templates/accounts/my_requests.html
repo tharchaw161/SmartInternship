@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Internship Requests</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .request {
+            background: #f0f4f8;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>My Internship Requests</h2>
+
+    {% for item in requests %}
+        <div class="request">
+            <h3>{{ item.company_name }}</h3>
+
+            <p>
+                <strong>Position:</strong>
+                {{ item.internship_position }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ item.description }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ item.get_status_display }}
+            </p>
+
+            <p>
+                <strong>Submitted:</strong>
+                {{ item.created_at }}
+            </p>
+        </div>
+
+    {% empty %}
+        <p>You haven't submitted any internship requests yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

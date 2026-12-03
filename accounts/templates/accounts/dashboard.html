@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Internship Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .header {
+            background: #174a7e;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h2 {
+            color: #174a7e;
+        }
+
+        .item {
+            display: block;
+            background: #f0f4f8;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 6px;
+            color: #174a7e;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .item:hover {
+            background: #dce8f3;
+        }
+
+        a {
+            color: #174a7e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+            background: #174a7e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .button:hover {
+            background: #0f3459;
+        }
+
+        .logout {
+            color: white;
+            float: right;
+        }
+
+        .admin-button {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <a class="logout" href="{% url 'profile' %}">
+            My Profile
+        </a>
+
+        <h1>Smart Internship System</h1>
+
+        <p>
+            Welcome, {{ request.user.username }}!
+        </p>
+
+        <p>
+            Your Role: {{ request.user.get_role_display }}
+        </p>
+
+    </div>
+
+
+    {% if dashboard_type == 'student' %}
+
+        <div class="dashboard-card">
+
+            <h2>Student Dashboard</h2>
+
+            <a class="item" href="{% url 'my_requests' %}">
+                My Requests
+            </a>
+
+            <a class="item" href="{% url 'submit_request' %}">
+                Submit Internship Request
+            </a>
+
+            <a class="item" href="{% url 'my_requests' %}">
+                View Request Status
+            </a>
+
+        </div>
+
+
+    {% elif dashboard_type == 'lecturer' %}
+
+        <div class="dashboard-card">
+
+            <h2>Lecturer Dashboard</h2>
+
+            <a class="item" href="{% url 'review_requests' %}">
+                Review Queue
+            </a>
+
+            <a class="item" href="{% url 'review_requests' %}">
+                Pending Requests
+            </a>
+
+            <a class="item" href="{% url 'review_requests' %}">
+                Approve or Reject Requests
+            </a>
+
+        </div>
+
+
+    {% elif dashboard_type == 'admin' %}
+
+        <div class="dashboard-card">
+
+            <h2>Admin Dashboard</h2>
+
+            <a class="item" href="/admin/">
+                User Controls
+            </a>
+
+            <a class="item" href="/admin/accounts/customuser/">
+                Manage Students
+            </a>
+
+            <a class="item" href="/admin/accounts/customuser/">
+                Manage Lecturers
+            </a>
+
+            <a class="item" href="/admin/accounts/internshiprequest/">
+                Manage Internship Records
+            </a>
+
+            <a class="button admin-button" href="/admin/">
+                Open Django Admin
+            </a>
+
+        </div>
+
+
+    {% else %}
+
+        <div class="dashboard-card">
+            <h2>Unknown Role</h2>
+            <p>Please contact the administrator.</p>
+        </div>
+
+    {% endif %}
+
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+
+        <button type="submit" class="button">
+            Logout
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>
